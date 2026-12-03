@@ -7,33 +7,24 @@ on:
     branches: ["main"]
 
 jobs:
-  # JOB 1 : Continuous Integration
   unit-tests:
     name: Build & Unit Tests
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Récupération du code source
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # 2. Installation du SDK .NET
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
 
-      # 3. Restauration des dépendances
       - name: Restore dependencies
-        run: dotnet restore product-catalog/src/ProductCatalog.Api/ProductCatalog.Api.csproj
+        run: dotnet restore src/ProductCatalog.Api/ProductCatalog.Api.csproj
 
-      # 4. Compilation
       - name: Build solution
-        run: dotnet build product-catalog/src/ProductCatalog.Api/ProductCatalog.Api.csproj --configuration Release --no-restore
+        run: dotnet build src/ProductCatalog.Api/ProductCatalog.Api.csproj --configuration Release --no-restore
 
-      # 5. Exécution des tests unitaires uniquement
       - name: Run Unit Tests
-        run: >
-          dotnet test product-catalog/tests/ProductCatalog.Tests/ProductCatalog.Tests.csproj
-          --filter "FullyQualifiedName~ProductUnitTests"
-          --configuration Release
+        run: dotnet test tests/ProductCatalog.Tests/ProductCatalog.Tests.csproj --filter "FullyQualifiedName~ProductUnitTests" --configuration Release
